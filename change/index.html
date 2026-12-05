@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>٤-٥ التغير المئوي · تأكد وتدرب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F6F3; --surface:#FFFFFF; --ink:#1C2B27; --muted:#5B6B66;
+  --palm:#1F6F4A; --palm-soft:#DCEDE3; --sand:#D9A54A; --sand-soft:#F6E7C8; --sand-ink:#8A5A0B;
+  --red:#C8412F; --red-soft:#F8DDD8; --line:#CBD8D2;
+  color-scheme: light;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;font-size:17px;line-height:1.7}
+main{max-width:680px;margin:0 auto;padding:18px 16px 40px}
+.hero{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px 20px;margin-bottom:16px;overflow:hidden}
+.hero::after{content:"٪";position:absolute;left:-10px;bottom:-56px;font-family:"Lalezar",Tahoma,sans-serif;font-size:200px;line-height:1;color:var(--sand);opacity:.14;pointer-events:none}
+.school{margin:0;font-weight:700;color:var(--sand-ink);font-size:.95rem}
+h1{font-family:"Lalezar","IBM Plex Sans Arabic",Tahoma,sans-serif;font-weight:400;font-size:2.1rem;line-height:1.25;margin:4px 0 4px;color:var(--palm)}
+.sub{margin:0;color:var(--muted)}
+.note{background:var(--sand-soft);border-radius:12px;padding:8px 14px;margin:12px 0 0;font-size:.95rem;position:relative;z-index:1}
+.hud{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;background:var(--bg);padding:8px 0 10px}
+.track{flex:1;height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.track span{display:block;height:100%;width:0;background:var(--palm);transition:width .4s}
+.count{font-weight:700;color:var(--palm);white-space:nowrap;font-size:.95rem}
+h2{font-size:1.25rem;margin:22px 0 2px;color:var(--palm)}
+h2 small{color:var(--muted);font-weight:400;font-size:.9rem;margin-inline-start:6px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0}
+.q header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.tag{font-weight:700;padding:1px 12px;border-radius:20px;background:var(--palm-soft);color:var(--palm);font-size:.9rem}
+.q.is-ta .tag{background:var(--sand-soft);color:var(--sand-ink)}
+.pg{color:var(--muted);font-size:.85rem}
+.qt{font-size:1.12rem;font-weight:500;margin:6px 0 10px}
+.qt .given{display:block;color:var(--muted);font-size:1rem;font-weight:400}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=text]{font:inherit;font-size:1.2rem;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);width:9.5rem;text-align:center}
+.unit{color:var(--muted)}
+.choice{display:flex;gap:8px;margin:10px 0 0;flex-wrap:wrap;align-items:center}
+.choice span{color:var(--muted)}
+.chip{font:inherit;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:6px 16px;cursor:pointer;min-height:44px}
+.chip[aria-pressed="true"]{border-color:var(--palm);background:var(--palm-soft);font-weight:700}
+.chip:disabled{cursor:default;opacity:.8}
+.btn{font:inherit;font-weight:700;border:none;border-radius:12px;padding:10px 20px;cursor:pointer;background:var(--palm);color:#fff;min-height:44px}
+.btn:disabled{background:var(--line);color:var(--muted);cursor:default}
+.btn.ghost{background:transparent;color:var(--palm);border:2px solid var(--palm)}
+.btn.ghost:disabled{border-color:var(--line)}
+:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.fb{display:none;margin-top:12px;padding:10px 14px;border-radius:12px}
+.fb.ok{display:block;background:var(--palm-soft)}
+.fb.no{display:block;background:var(--red-soft)}
+.fb.show{display:block;background:var(--sand-soft)}
+.sol{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line)}
+.sol div{padding:1px 0}
+.sol b{color:var(--palm)}
+.result{background:var(--surface);border:3px double var(--palm);border-radius:16px;padding:22px 18px;margin-top:20px;text-align:center}
+.result .big{font-family:"Lalezar",Tahoma,sans-serif;font-size:2.6rem;color:var(--palm);line-height:1.2}
+.result p{margin:4px 0}
+.foot{margin-top:26px;text-align:center;color:var(--muted);font-size:.9rem}
+.hidden{display:none !important}
+@media (prefers-reduced-motion:reduce){.track span{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="school">متوسطة السيل الصغير · الصف الثاني المتوسط · المعلمة: لطفيه الطلحي</p>
+    <h1>٤-٥ التغير المئوي</h1>
+    <p class="sub">مختبر تأكد وتدرب: أسئلة من كتاب الطالب.</p>
+    <p class="note">التغير المئوي = <b>مقدار التغير ÷ الكمية الأصلية</b>، والكمية الأصلية هي الكل دائمًا. قرّبي الناتج إلى أقرب جزء من عشرة إذا لزم.</p>
+  </header>
+
+  <div class="hud" aria-label="تقدّمك">
+    <div class="track" aria-hidden="true"><span id="prog"></span></div>
+    <span class="count" id="count"></span>
+  </div>
+
+  <section id="list"></section>
+
+  <section class="result hidden" id="result" aria-live="polite">
+    <div class="big" id="rScore"></div>
+    <p id="rMsg"></p>
+    <p><button class="btn ghost" id="again">أعيدي المحاولة من البداية</button></p>
+  </section>
+
+  <p class="foot">المعلمة: لطفيه الطلحي · متوسطة السيل الصغير · الفصل ٤: النسبة المئوية</p>
+</main>
+
+<script>
+const QS = [{"sec": "ta", "secNote": "صفحة ١٧٠", "n": "١", "page": "ص ١٧٠", "text": "أوجد التغير المئوي، وبيّن إذا كان زيادة أم نقصانًا:", "given": "الثمن الأصلي = ٤٠ ريالًا · الثمن الجديد = ٣٢ ريالًا", "ans": 20, "show": "٢٠٪ نقصان", "unit": "٪", "label": "التغير المئوي:", "choice": {"label": "زيادة أم نقصان؟", "opts": ["زيادة", "نقصان"], "ok": 1}, "hint": "مقدار التغير = ٤٠ − ٣٢، ثم اقسميه على الكمية الأصلية ٤٠.", "sol": ["مقدار التغير = ٤٠ − ٣٢ = ٨", "التغير المئوي = ٨ ÷ ٤٠ = ٠٫٢ = <b>٢٠٪</b>", "الثمن الجديد أصغر من الأصلي، إذن هو <b>نقصان</b> مئوي."]}, {"sec": "ta", "secNote": "صفحة ١٧٠", "n": "٣", "page": "ص ١٧٠", "text": "أوجد التغير المئوي، وقرّب الناتج إلى أقرب جزء من عشرة، وبيّن إذا كان زيادة أم نقصانًا:", "given": "المسافة الأصلية = ٣٢٥ ميلًا · المسافة الجديدة = ٤٠٠ ميل", "ans": 23.1, "show": "٢٣٫١٪ زيادة", "unit": "٪", "label": "التغير المئوي:", "choice": {"label": "زيادة أم نقصان؟", "opts": ["زيادة", "نقصان"], "ok": 0}, "hint": "مقدار التغير = ٤٠٠ − ٣٢٥، ثم اقسميه على ٣٢٥ (الكمية الأصلية).", "sol": ["مقدار التغير = ٤٠٠ − ٣٢٥ = ٧٥", "التغير المئوي = ٧٥ ÷ ٣٢٥ ≈ ٠٫٢٣٠٧٧", "≈ <b>٢٣٫١٪</b>", "المسافة الجديدة أكبر من الأصلية، إذن هو <b>زيادة</b> مئوية."]}, {"sec": "ta", "secNote": "صفحة ١٧٠", "n": "٤", "page": "ص ١٧٠", "text": "أوجد ثمن البيع: كتاب: ٦٠ ريالًا، بربح ٣٥٪.", "ans": 81, "show": "٨١ ريالًا", "unit": "ريال", "label": "ثمن البيع:", "hint": "أوجدي الربح أولًا (٠٫٣٥ × ٦٠) ثم أضيفيه إلى ثمن الشراء، أو احسبي ١٣٥٪ من ٦٠.", "sol": ["الربح = ٠٫٣٥ × ٦٠ = ٢١", "ثمن البيع = ٦٠ + ٢١ = <b>٨١ ريالًا</b>", "(أو: ١٫٣٥ × ٦٠ = ٨١)"]}, {"sec": "td", "secNote": "صفحة ١٧١", "n": "١٣", "page": "ص ١٧١", "text": "تلفاز: شاهد ١٧٫٨ مليون مشاهد أحد البرامج الثقافية في التلفاز يوم الثلاثاء، وشاهد البرنامج نفسه ١٦٫٦ مليون مشاهد يوم الأربعاء. أوجد النقصان المئوي في عدد المشاهدين بين يومي الثلاثاء والأربعاء، وقرّبه إلى أقرب جزء من عشرة.", "ans": 6.7, "show": "٦٫٧٪ نقصان", "unit": "٪", "label": "النقصان المئوي:", "hint": "مقدار النقصان = ١٧٫٨ − ١٦٫٦، ثم اقسميه على الكمية الأصلية ١٧٫٨.", "sol": ["مقدار التغير = ١٧٫٨ − ١٦٫٦ = ١٫٢", "التغير المئوي = ١٫٢ ÷ ١٧٫٨ ≈ ٠٫٠٦٧٤", "≈ <b>٦٫٧٪</b> نقصان"]}, {"sec": "td", "secNote": "صفحة ١٧١", "n": "١٦", "page": "ص ١٧١", "text": "أوجد ثمن البيع: ثوب: ٧٥ ريالًا، والخصم ٢٥٪.", "ans": 56.25, "show": "٥٦٫٢٥ ريالًا", "unit": "ريال", "label": "ثمن البيع:", "hint": "أوجدي قيمة الخصم (٠٫٢٥ × ٧٥) ثم اطرحيها، أو احسبي ٧٥٪ من ٧٥.", "sol": ["الخصم = ٠٫٢٥ × ٧٥ = ١٨٫٧٥", "ثمن البيع = ٧٥ − ١٨٫٧٥ = <b>٥٦٫٢٥ ريالًا</b>", "(أو: ٠٫٧٥ × ٧٥ = ٥٦٫٢٥)"]}, {"sec": "td", "secNote": "صفحة ١٧١", "n": "١٩", "page": "ص ١٧١", "text": "ترفيه: يحصل الصغار على خصم قدره ٢٠٪ من السعر الأصلي لتذكرة دخول متنزه. إذا كان سعر تذكرة الصغير ٨ ريالات، فما السعر الأصلي للتذكرة؟", "given": "إرشاد: اعتبري جـ قيمة الخصم، و(جـ + ٨) السعر الأصلي للتذكرة.", "ans": 10, "show": "١٠ ريالات", "unit": "ريال", "label": "السعر الأصلي:", "hint": "الخصم = ٢٠٪ من السعر الأصلي، أي جـ = ٠٫٢ (جـ + ٨). أو: ٨ ريالات = ٨٠٪ من السعر الأصلي.", "sol": ["جـ = ٠٫٢ (جـ + ٨)", "جـ = ٠٫٢ جـ + ١٫٦ ⇒ ٠٫٨ جـ = ١٫٦ ⇒ جـ = ٢", "السعر الأصلي = ٢ + ٨ = <b>١٠ ريالات</b>", "(أو: ٨ = ٠٫٨ ك ⇒ ك = ١٠)"]}];
+const AR = "٠١٢٣٤٥٦٧٨٩";
+const $ = id => document.getElementById(id);
+const parseIn = s => {
+  s = String(s).trim().replace(/[٠-٩]/g, d => AR.indexOf(d)).replace(/[٫,،]/g, ".").replace(/[%٪\s]/g, "");
+  return /^-?\d*\.?\d+$/.test(s) ? Number(s) : NaN;
+};
+const SECS = {ta:"تأكد", td:"تدرب وحل المسائل"};
+let state = [];
+
+function build(){
+  const list = $("list"); list.innerHTML = ""; state = QS.map(() => ({tries:0, done:false, ok:false, pick:null}));
+  let lastSec = "";
+  QS.forEach((q, i) => {
+    if (q.sec !== lastSec){
+      lastSec = q.sec;
+      const h = document.createElement("h2");
+      h.innerHTML = `${SECS[q.sec]}<small>${q.secNote}</small>`;
+      list.appendChild(h);
+    }
+    const a = document.createElement("article");
+    a.className = "q is-" + q.sec; a.id = "q" + i;
+    const given = q.given ? `<span class="given">${q.given}</span>` : "";
+    const choice = q.choice ? `<div class="choice" role="group" aria-label="${q.choice.label}"><span>${q.choice.label}</span>${q.choice.opts.map((o,k)=>`<button type="button" class="chip" data-k="${k}" aria-pressed="false">${o}</button>`).join("")}</div>` : "";
+    a.innerHTML = `
+      <header><span class="tag">${SECS[q.sec] === "تأكد" ? "تأكد" : "تدرب"} ${q.n}</span><span class="pg">${q.page}</span></header>
+      <p class="qt">${q.text}${given}</p>
+      <div class="row"><label for="a${i}" class="unit">${q.label || "الإجابة:"}</label>
+        <input type="text" id="a${i}" inputmode="decimal" autocomplete="off" aria-describedby="fb${i}">
+        <span class="unit">${q.unit || ""}</span></div>
+      ${choice}
+      <div class="row" style="margin-top:12px"><button type="button" class="btn" data-check>تحقّقي</button></div>
+      <div class="fb" id="fb${i}" aria-live="polite"></div>`;
+    list.appendChild(a);
+    const inp = a.querySelector("input");
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") check(i); });
+    a.querySelector("[data-check]").onclick = () => check(i);
+    a.querySelectorAll(".chip").forEach(c => c.onclick = () => {
+      if (state[i].done) return;
+      state[i].pick = Number(c.dataset.k);
+      a.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === c)));
+    });
+  });
+  $("result").classList.add("hidden");
+  refresh();
+}
+
+function lock(i){
+  const a = $("q" + i);
+  a.querySelector("input").disabled = true;
+  a.querySelector("[data-check]").disabled = true;
+  a.querySelectorAll(".chip").forEach(c => c.disabled = true);
+}
+function solHtml(q){
+  return `<div class="sol">${q.sol.map(l => `<div>${l}</div>`).join("")}</div>`;
+}
+function check(i){
+  const q = QS[i], s = state[i], fb = $("fb" + i);
+  if (s.done) return;
+  const v = parseIn($("a" + i).value);
+  if (isNaN(v)){ fb.className = "fb no"; fb.textContent = "اكتبي عددًا فقط، مثل ٣٠٫٨ أو 30.8"; return; }
+  if (q.choice && s.pick === null){ fb.className = "fb no"; fb.textContent = "اختاري: " + q.choice.opts.join(" أو ") + "."; return; }
+  s.tries++;
+  const numOk = q.range ? (v >= q.range[0] && v <= q.range[1]) : Math.abs(v - q.ans) <= (q.tol ?? 0.051);
+  const chOk = !q.choice || s.pick === q.choice.ok;
+  if (numOk && chOk){
+    s.done = true; s.ok = true; lock(i);
+    fb.className = "fb ok";
+    fb.innerHTML = `<b>أحسنتِ! ✔</b>${q.range ? " تقدير معقول." : ""}${solHtml(q)}`;
+  } else if (s.tries >= 2){
+    s.done = true; lock(i);
+    fb.className = "fb show";
+    fb.innerHTML = `<b>الإجابة:</b> ${q.show}${solHtml(q)}`;
+  } else {
+    fb.className = "fb no";
+    const why = numOk && !chOk ? "العدد صحيح، لكن راجعي اختيارك (زيادة أم نقصان)." : "ليست صحيحة.";
+    fb.innerHTML = `${why} تلميح: ${q.hint} <br><small>لك محاولة أخيرة.</small>`;
+  }
+  refresh();
+}
+function refresh(){
+  const done = state.filter(s => s.done).length, ok = state.filter(s => s.ok).length;
+  $("count").textContent = `أجبتِ ${toAr(done)} من ${toAr(QS.length)}`;
+  $("prog").style.width = (done / QS.length * 100) + "%";
+  if (done === QS.length){
+    const r = ok / QS.length;
+    $("rScore").textContent = `${toAr(ok)} من ${toAr(QS.length)}`;
+    $("rMsg").textContent = r === 1 ? "ممتازة! أجبتِ عن كل الأسئلة إجابة صحيحة." : r >= .7 ? "عمل جميل! راجعي الأسئلة التي أخطأتِ فيها واقرئي حلولها." : "راجعي الحلول في الأعلى، ثم أعيدي المحاولة.";
+    $("result").classList.remove("hidden");
+  }
+}
+function toAr(n){ return String(n).replace(/\d/g, d => AR[d]); }
+$("again").onclick = () => { build(); window.scrollTo({top:0, behavior:"smooth"}); };
+build();
+</script>
+</body>
+</html>
