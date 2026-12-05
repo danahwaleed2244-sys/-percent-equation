@@ -67,25 +67,33 @@ h1{font-family:var(--fh);font-weight:800;font-size:30px;margin:0 0 4px;text-wrap
 .done{display:none;margin:26px 0;padding:18px;border-radius:14px;background:var(--acc2);text-align:center;font-family:var(--fh);font-weight:800;font-size:22px}
 
 .wbtn{font:inherit;font-size:15px;font-weight:700;border:0;background:var(--acc);color:#fff;border-radius:8px;padding:2px 14px;cursor:pointer}
-.wb{position:fixed;inset-inline:0;bottom:0;height:55vh;z-index:20;background:#fff;border-top:3px solid var(--acc);box-shadow:0 -6px 24px rgba(30,50,70,.18);display:none;flex-direction:column}
-.wb.on{display:flex}.wb.full{height:100vh;border-top:0}
-.wbt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 10px;background:var(--acc2);border-bottom:1px solid var(--line)}
-.wbt button{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:0 10px;cursor:pointer;line-height:1.7}
-.wbt button[aria-pressed="true"]{border-color:var(--acc);background:var(--acc);color:#fff}
-.wbt .sp{flex:1}
-.sw{width:26px;height:26px;border-radius:50%;border:3px solid #fff!important;box-shadow:0 0 0 1px var(--line);padding:0!important}
-.sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--acc)}
-.wbc{flex:1;position:relative;min-height:0}
-.wbc canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
-.wbc.grid{background-image:linear-gradient(#e7eef0 1px,transparent 1px),linear-gradient(90deg,#e7eef0 1px,transparent 1px);background-size:32px 32px}
-body.wbon .wrap{padding-bottom:60vh}
+
+.pl{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none;touch-action:none}
+.pl.on{pointer-events:auto;cursor:crosshair}
+.tb{position:fixed;left:14px;bottom:14px;z-index:30;max-width:94vw;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.tp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(40,60,80,.22);padding:6px 8px}
+.tp[hidden]{display:none}
+.tb button,.bh button{font:inherit;font-size:15px;line-height:1.7;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:0 10px;cursor:pointer}
+.tb button[aria-pressed="true"],.bh button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tb .tg{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;padding:2px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(40,60,80,.25)}
+.grip{cursor:grab;touch-action:none;padding:0 6px;color:var(--mute);font-size:20px;user-select:none}
+.sw{width:26px;height:26px;border-radius:50%;padding:0!important;border:3px solid #fff!important;box-shadow:0 0 0 1px var(--line)}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--acc)!important;background-clip:padding-box}
+.bw{position:fixed;z-index:20;width:min(520px,92vw);height:340px;background:#fff;border:2px solid var(--acc);border-radius:12px;box-shadow:0 10px 34px rgba(40,60,80,.28);display:none;flex-direction:column;overflow:hidden}
+.bw.on{display:flex}.bw.max{inset:0!important;width:auto!important;height:auto!important;border-radius:0}
+.bh{display:flex;gap:6px;align-items:center;padding:4px 10px;background:var(--acc2);cursor:grab;touch-action:none;user-select:none;font-weight:700;color:var(--acc)}
+.bh .sp{flex:1}
+.bb{flex:1;position:relative;min-height:0}
+.bb.grid{background-image:linear-gradient(#e7eef0 1px,transparent 1px),linear-gradient(90deg,#e7eef0 1px,transparent 1px);background-size:32px 32px}
+.bb canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.rz{position:absolute;left:0;bottom:0;width:28px;height:28px;cursor:nesw-resize;touch-action:none;background:linear-gradient(135deg,transparent 0 45%,var(--acc) 45% 52%,transparent 52% 70%,var(--acc) 70% 77%,transparent 77%)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
 <h1>مسائل النسبة المئوية من واقع الحياة</h1>
-<p class="sub">الفصل الرابع، الصف الثاني المتوسط. اكتبي حلّك على ورقة، ثم اكتبي الناتج واضغطي «تحقق». يمكنك عرض خطوات الحل في أي وقت.</p>
+<p class="sub">الفصل الرابع، الصف الثاني المتوسط. اكتبي حلّك على ورقة أو على السبورة (زر «أدوات الكتابة» أسفل الشاشة)، ثم اكتبي الناتج واضغطي «تحقق».</p>
 </header>
 <div class="bar">
 <div class="stats">
@@ -98,24 +106,30 @@ body.wbon .wrap{padding-bottom:60vh}
 <main id="list"></main>
 <div class="done" id="done"></div>
 </div>
-<div class="wb" id="wb" role="dialog" aria-label="السبورة">
-<div class="wbt">
+<canvas class="pl" id="pl" aria-hidden="true"></canvas>
+<div class="bw" id="bw" role="dialog" aria-label="السبورة">
+<div class="bh" id="bh"><span>السبورة</span><span class="sp"></span><button type="button" id="bg" aria-pressed="true">مربعات</button><button type="button" id="bc2">مسح</button><button type="button" id="bz">تكبير</button><button type="button" id="bxx">إغلاق</button></div>
+<div class="bb grid" id="bb"><canvas id="bcv"></canvas></div>
+<div class="rz" id="rz" title="اسحبي لتغيير الحجم"></div>
+</div>
+<div class="tb" id="tb">
+<div class="tp" id="tp" hidden>
+<span class="grip" id="gr" title="اسحبي لتحريك الأدوات">⠿</span>
+<button type="button" id="pm" aria-pressed="false">اكتبي على الصفحة</button>
+<button type="button" id="bo">السبورة</button>
 <button type="button" data-t="pen" aria-pressed="true">قلم</button>
 <button type="button" data-t="er" aria-pressed="false">ممحاة</button>
-<button type="button" class="sw" data-c="#1f3a5a" style="background:#1f3a5a" aria-label="أزرق غامق" aria-pressed="true"></button>
+<button type="button" class="sw" data-c="#1f3a5a" style="background:#1f3a5a" aria-label="أزرق" aria-pressed="true"></button>
 <button type="button" class="sw" data-c="#c0392b" style="background:#c0392b" aria-label="أحمر" aria-pressed="false"></button>
 <button type="button" class="sw" data-c="#2e8b57" style="background:#2e8b57" aria-label="أخضر" aria-pressed="false"></button>
 <button type="button" class="sw" data-c="#e08e0b" style="background:#e08e0b" aria-label="برتقالي" aria-pressed="false"></button>
 <button type="button" data-w="3" aria-pressed="true">رفيع</button>
 <button type="button" data-w="7" aria-pressed="false">عريض</button>
-<button type="button" id="wgrid" aria-pressed="true">مربعات</button>
-<span class="sp"></span>
-<button type="button" id="wun">تراجع</button>
-<button type="button" id="wcl">مسح الكل</button>
-<button type="button" id="wfu" aria-pressed="false">ملء الشاشة</button>
-<button type="button" id="wx">إغلاق</button>
+<button type="button" id="fg" aria-pressed="false">الإصبع يكتب</button>
+<button type="button" id="un">تراجع</button>
+<button type="button" id="cl">مسح</button>
 </div>
-<div class="wbc grid" id="wbc"><canvas id="cv"></canvas></div>
+<button type="button" class="tg" id="tg" aria-expanded="false">أدوات الكتابة</button>
 </div>
 <script>
 const LN={1:['٤-١','إيجاد النسب المئوية ذهنيًّا'],2:['٤-٢','النسبة المئوية والتقدير'],3:['٤-٣','استراتيجية حل المسألة'],4:['٤-٤','الجبر: المعادلة المئوية'],5:['٤-٥','التغير المئوي']};
@@ -257,28 +271,71 @@ function tabs(){const T0=$('tabs');[[0,'الكل','جميع الدروس']].conc
 $('rs').onclick=()=>{for(const k in S)delete S[k];render()};
 tabs();render();
 
-/* ===== سبورة ===== */
+
+/* ===== الكتابة على الصفحة + السبورة ===== */
 (function(){
-const wb=$('wb'),cv=$('cv'),box=$('wbc'),ctx=cv.getContext('2d');
-let tool='pen',col='#1f3a5a',w=3,strokes=[],curS=null,down=false;
-function size(){const r=box.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);redraw()}
-function line(s){ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=s.er?'#fff':s.c;ctx.lineWidth=s.er?s.w*5:s.w;ctx.globalCompositeOperation=s.er?'destination-out':'source-over';ctx.beginPath();s.p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));if(s.p.length===1)ctx.lineTo(s.p[0][0]+.1,s.p[0][1]);ctx.stroke();ctx.globalCompositeOperation='source-over'}
-function redraw(){ctx.clearRect(0,0,cv.width,cv.height);strokes.forEach(line)}
-function pt(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
-cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);curS={er:tool==='er',c:col,w:w,p:[pt(e)]};strokes.push(curS);line(curS);e.preventDefault()});
-cv.addEventListener('pointermove',e=>{if(!down)return;curS.p.push(pt(e));redraw()});
-['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{down=false}));
-function group(sel,attr,fn){wb.querySelectorAll(sel).forEach(b=>b.onclick=()=>{wb.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[attr])})}
-group('[data-t]','t',v=>tool=v);
-group('[data-c]','c',v=>{col=v;tool='pen';wb.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==='pen'))});
-group('[data-w]','w',v=>w=+v);
-$('wun').onclick=()=>{strokes.pop();redraw()};
-$('wcl').onclick=()=>{strokes=[];redraw()};
-$('wgrid').onclick=function(){const on=box.classList.toggle('grid');this.setAttribute('aria-pressed',on)};
-$('wfu').onclick=function(){const on=wb.classList.toggle('full');this.setAttribute('aria-pressed',on);setTimeout(size,30)};
-function open(o){wb.classList.toggle('on',o);document.body.classList.toggle('wbon',o);$('wbo').setAttribute('aria-expanded',o);$('wbo').textContent=o?'إخفاء السبورة':'السبورة';if(o)setTimeout(size,30)}
-$('wbo').onclick=()=>open(!wb.classList.contains('on'));$('wx').onclick=()=>open(false);
-window.addEventListener('resize',()=>{if(wb.classList.contains('on'))size()});
+const pl=$('pl'),px=pl.getContext('2d'),bw=$('bw'),bb=$('bb'),bc=$('bcv'),bx=bc.getContext('2d');
+let tool='pen',col='#1f3a5a',lw=3,pen=false,finger=false,lastS='page';
+const PS=[],BS=[];const sy=()=>window.scrollY;
+function sty(c,s){c.lineCap='round';c.lineJoin='round';c.strokeStyle=s.c;c.lineWidth=s.er?s.w*6:s.w;c.globalCompositeOperation=s.er?'destination-out':'source-over'}
+function seg(c,s,a,b,oy){sty(c,s);c.beginPath();c.moveTo(a[0],a[1]-oy);c.lineTo(b[0],b[1]-oy);c.stroke()}
+function full(c,arr,oy){c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,c.canvas.width,c.canvas.height);c.restore();
+  arr.forEach(s=>{sty(c,s);c.beginPath();s.p.forEach((q,i)=>i?c.lineTo(q[0],q[1]-oy):c.moveTo(q[0],q[1]-oy));if(s.p.length===1)c.lineTo(s.p[0][0]+.1,s.p[0][1]-oy);c.stroke()});c.globalCompositeOperation='source-over'}
+let raf=0;function plDraw(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;full(px,PS,sy())})}
+function plSize(){const d=devicePixelRatio||1;pl.width=innerWidth*d;pl.height=innerHeight*d;px.setTransform(d,0,0,d,0,0);full(px,PS,sy())}
+function bSize(){const d=devicePixelRatio||1;bc.width=bb.clientWidth*d;bc.height=bb.clientHeight*d;bx.setTransform(d,0,0,d,0,0);full(bx,BS,0)}
+plSize();addEventListener('resize',()=>{plSize();if(bw.classList.contains('on'))bSize()});
+addEventListener('scroll',()=>{if(PS.length)plDraw()},{passive:true});
+const co=e=>e.getCoalescedEvents?e.getCoalescedEvents():[e];
+/* page layer */
+let st=null,inr=0;
+function fwd(x,y){pl.style.pointerEvents='none';const el=document.elementFromPoint(x,y);pl.style.pointerEvents='';if(!el)return;const t=el.closest('button,input,a,label')||el;if(t.tagName==='INPUT'){t.focus()}else if(t.click)t.click()}
+pl.addEventListener('pointerdown',e=>{if(!pen)return;cancelAnimationFrame(inr);
+  const nd=e.pointerType==='touch'&&!finger;
+  st={nd,x0:e.clientX,y0:e.clientY,t0:performance.now(),moved:false,ly:e.clientY,lt:e.timeStamp,v:0,s:null};
+  pl.setPointerCapture(e.pointerId);
+  if(!nd){st.s={er:tool==='er',c:col,w:lw,p:[[e.clientX,e.clientY+sy()]]};PS.push(st.s);lastS='page';seg(px,st.s,st.s.p[0],[st.s.p[0][0]+.1,st.s.p[0][1]],sy())}
+  e.preventDefault()});
+pl.addEventListener('pointermove',e=>{if(!st)return;
+  if(Math.hypot(e.clientX-st.x0,e.clientY-st.y0)>6)st.moved=true;
+  if(st.nd){const dy=e.clientY-st.ly,dt=Math.max(1,e.timeStamp-st.lt);scrollBy(0,-dy);st.v=dy/dt;st.ly=e.clientY;st.lt=e.timeStamp;return}
+  const o=sy(),s=st.s;co(e).forEach(ev=>{const a=s.p[s.p.length-1],b=[ev.clientX,ev.clientY+o];if(Math.hypot(b[0]-a[0],b[1]-a[1])<.8)return;s.p.push(b);seg(px,s,a,b,o)})});
+pl.addEventListener('pointerup',e=>{if(!st)return;const s=st;st=null;
+  if(!s.moved&&performance.now()-s.t0<350){if(s.s){PS.splice(PS.indexOf(s.s),1);plDraw()}fwd(e.clientX,e.clientY)}
+  else if(s.nd&&Math.abs(s.v)>.05){let v=s.v;const f=()=>{v*=.94;scrollBy(0,-v*16);if(Math.abs(v)>.03)inr=requestAnimationFrame(f)};inr=requestAnimationFrame(f)}});
+pl.addEventListener('pointercancel',()=>{st=null});
+/* board */
+let bs=null;
+bc.addEventListener('pointerdown',e=>{bc.setPointerCapture(e.pointerId);const r=bc.getBoundingClientRect();bs={er:tool==='er',c:col,w:lw,p:[[e.clientX-r.left,e.clientY-r.top]]};BS.push(bs);lastS='board';seg(bx,bs,bs.p[0],[bs.p[0][0]+.1,bs.p[0][1]],0);e.preventDefault()});
+bc.addEventListener('pointermove',e=>{if(!bs)return;const r=bc.getBoundingClientRect();co(e).forEach(ev=>{const a=bs.p[bs.p.length-1],b=[ev.clientX-r.left,ev.clientY-r.top];if(Math.hypot(b[0]-a[0],b[1]-a[1])<.8)return;bs.p.push(b);seg(bx,bs,a,b,0)})});
+['pointerup','pointercancel'].forEach(t=>bc.addEventListener(t,()=>{bs=null}));
+function drag(h,target,ok){h.addEventListener('pointerdown',e=>{if(!ok(e))return;const r=target.getBoundingClientRect(),dx=e.clientX-r.left,dy=e.clientY-r.top;h.setPointerCapture(e.pointerId);target.style.bottom='auto';
+  const mv=ev=>{target.style.left=Math.min(innerWidth-50,Math.max(-r.width+60,ev.clientX-dx))+'px';target.style.top=Math.min(innerHeight-40,Math.max(0,ev.clientY-dy))+'px'};
+  const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up)};
+  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up);e.preventDefault()})}
+drag($('bh'),bw,e=>!e.target.closest('button')&&!bw.classList.contains('max'));
+drag($('gr'),$('tb'),()=>true);
+/* resize board */
+$('rz').addEventListener('pointerdown',e=>{const h=e.currentTarget,r=bw.getBoundingClientRect();h.setPointerCapture(e.pointerId);let q=0;
+  const mv=ev=>{const w=Math.max(260,Math.min(innerWidth,r.right-ev.clientX)),ht=Math.max(200,ev.clientY-r.top);bw.style.width=w+'px';bw.style.height=ht+'px';bw.style.left=(r.right-w)+'px';if(!q)q=requestAnimationFrame(()=>{q=0;bSize()})};
+  const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);bSize()};
+  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);e.preventDefault()});
+/* controls */
+function ob(o){bw.classList.toggle('on',o);$('wbo').textContent=o?'إخفاء السبورة':'السبورة';$('bo').setAttribute('aria-pressed',o);
+  if(o){if(!bw.style.left){bw.style.left=Math.max(8,innerWidth-bw.offsetWidth-14)+'px';bw.style.top=Math.max(8,innerHeight-bw.offsetHeight-150)+'px'}bSize();$('tp').hidden=false;$('tg').setAttribute('aria-expanded','true')}}
+const tog=()=>ob(!bw.classList.contains('on'));$('wbo').onclick=tog;$('bo').onclick=tog;$('bxx').onclick=()=>ob(false);
+$('bz').onclick=()=>{const m=bw.classList.toggle('max');$('bz').textContent=m?'تصغير':'تكبير';setTimeout(bSize,30)};
+$('bg').onclick=function(){this.setAttribute('aria-pressed',bb.classList.toggle('grid'))};
+$('bc2').onclick=()=>{BS.length=0;full(bx,BS,0)};
+$('tg').onclick=function(){const o=$('tp').hidden;$('tp').hidden=!o;this.setAttribute('aria-expanded',o)};
+$('pm').onclick=function(){pen=!pen;pl.classList.toggle('on',pen);this.setAttribute('aria-pressed',pen);this.textContent=pen?'الكتابة على الصفحة: مفعّلة':'اكتبي على الصفحة'};
+$('fg').onclick=function(){finger=!finger;this.setAttribute('aria-pressed',finger)};
+function grp(sel,attr,fn){document.querySelectorAll(sel).forEach(b=>b.onclick=()=>{document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[attr])})}
+grp('.tb [data-t]','t',v=>tool=v);
+grp('.tb [data-c]','c',v=>{col=v;tool='pen';document.querySelectorAll('.tb [data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==='pen'))});
+grp('.tb [data-w]','w',v=>lw=+v);
+$('un').onclick=()=>{if(lastS==='board'){BS.pop();full(bx,BS,0)}else{PS.pop();plDraw()}};
+$('cl').onclick=()=>{if(lastS==='board'){BS.length=0;full(bx,BS,0)}else{PS.length=0;plDraw()}};
 })();
 </script>
 </body>
