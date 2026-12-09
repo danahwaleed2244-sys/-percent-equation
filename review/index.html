@@ -117,6 +117,23 @@ header small b{font-weight:500}
 .why{display:none;margin:0 14px 12px;background:var(--pri2);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:16px}
 .why.on{display:block}
 
+
+.dlg{padding:12px;display:flex;flex-direction:column;gap:8px}
+.screen{background:#F3F7FC;border-radius:14px;padding:10px 14px;text-align:left;direction:ltr;min-height:70px;display:flex;flex-direction:column;justify-content:flex-end}
+.screen .cxl,.screen .rs{unicode-bidi:bidi-override;direction:ltr}
+.screen .cxl{font:600 15px 'Tajawal',sans-serif;color:var(--mut);min-height:22px;word-break:break-all;margin:0;display:block}
+.screen .rs{font:800 28px 'Tajawal',sans-serif;word-break:break-all}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;direction:ltr}
+#calc button{font:800 20px 'Tajawal',sans-serif;min-height:46px;border:2px solid #DCE7F3;background:#fff;color:#1E2B45;border-radius:12px;cursor:pointer}
+#calc .op{background:#DCEBF8;border-color:#DCEBF8}
+#calc .eqk{background:var(--pri);border-color:var(--pri);color:#fff}
+#calc .clr{background:#FFE7D6;border-color:#FFE7D6;color:#9A3F12}
+#calc{position:fixed;margin:0;inset:auto;width:300px;max-width:92vw;z-index:30;border:2px solid #DCE7F3;border-radius:16px;padding:0;background:#fff;color:var(--ink);box-shadow:0 16px 34px -14px rgba(20,30,60,.45)}
+#calc::backdrop{background:transparent}
+#calc header{cursor:move;touch-action:none;user-select:none;background:var(--soft);border-radius:12px;padding:4px 4px 4px 10px;display:flex;justify-content:space-between;align-items:center}
+#calc header h3{margin:0;font-size:17px}
+#calc header h3::after{content:'  · اسحبيها لأي مكان';font:500 12px 'Tajawal',sans-serif;color:var(--mut)}
+#calc header button{min-width:40px;min-height:40px}
 </style>
 </head>
 <body>
@@ -157,7 +174,7 @@ header small b{font-weight:500}
 <div class="grp"><button type="button" data-sc="-1" aria-label="للأعلى">▲</button><button type="button" data-sc="1" aria-label="للأسفل">▼</button></div>
 <div class="grp"><button type="button" id="penClear">مسح الكل</button><button type="button" id="penClose" aria-label="إغلاق القلم">✕</button></div>
 </div>
-<div class="dock"><button type="button" id="openPen" aria-pressed="false">القلم</button><button type="button" id="openWheel">عجلة الأسماء</button><button type="button" id="openWB" aria-pressed="false">السبورة</button></div>
+<div class="dock"><button type="button" id="openPen" aria-pressed="false">القلم</button><button type="button" id="openWheel">عجلة الأسماء</button><button type="button" id="openWB" aria-pressed="false">السبورة</button><button type="button" id="openCalc">الحاسبة</button></div>
 <dialog id="wheel"><div class="dlg">
 <header><h3>عجلة الأسماء</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
 <div class="seg" id="wCls" style="justify-content:center;margin-bottom:8px" aria-label="الفصل"></div><div class="wheelBox"><div class="pin"></div><svg viewBox="0 0 300 300" role="img" aria-label="عجلة أسماء الطالبات"><g id="wheelG"></g><circle cx="150" cy="150" r="18" fill="#fff" stroke="#1E2B45" stroke-width="3"/></svg></div>
@@ -166,6 +183,16 @@ header small b{font-weight:500}
 <details id="namesBox"><summary>أسماء الطالبات</summary><p class="idea" style="margin:4px 0 6px">أسماء الفصل محفوظة في الصفحة. يمكنكِ التعديل هنا، والتعديل يبقى على هذا الجهاز فقط.</p><textarea id="names" placeholder="سارة&#10;نورة&#10;ريم"></textarea><div class="row" style="margin-top:8px"><button type="button" id="saveNames">حفظ الأسماء</button><button type="button" id="resetNames">استرجاع أسماء الفصل كاملة</button></div></details>
 </div></dialog>
 
+<dialog id="calc"><div class="dlg">
+<header><h3>الحاسبة</h3><button type="button" class="x" data-close aria-label="إغلاق">×</button></header>
+<div class="screen" aria-live="polite"><p class="cxl" id="cEx"></p><div class="rs" id="cRs">٠</div></div>
+<div class="keys" id="keys">
+<button type="button" class="clr" data-k="C">C</button><button type="button" class="clr" data-k="B">⌫</button><button type="button" class="op" data-k="(">( )</button><button type="button" class="op" data-k="/">÷</button>
+<button type="button" data-k="7">٧</button><button type="button" data-k="8">٨</button><button type="button" data-k="9">٩</button><button type="button" class="op" data-k="*">×</button>
+<button type="button" data-k="4">٤</button><button type="button" data-k="5">٥</button><button type="button" data-k="6">٦</button><button type="button" class="op" data-k="-">−</button>
+<button type="button" data-k="1">١</button><button type="button" data-k="2">٢</button><button type="button" data-k="3">٣</button><button type="button" class="op" data-k="+">+</button>
+<button type="button" data-k="0">٠</button><button type="button" data-k=".">٫</button><button type="button" class="eqk" data-k="=" style="grid-column:span 2">=</button>
+</div></div></dialog>
 <script>
 const D=s=>String(s).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const L=['أ','ب','جـ','د'];
@@ -381,6 +408,45 @@ $('spin').addEventListener('click',()=>{if(spinning)return;if(!names.length){$('
 
 /* إغلاق نافذة العجلة */
 document.querySelectorAll('#wheel [data-close]').forEach(b=>b.addEventListener('click',()=>$('wheel').close()));
+
+/* ===== الحاسبة (قابلة للتحريك) ===== */
+{
+const AR=n=>String(n).replace(/-/g,'−').replace(/\./g,'٫').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const EN=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,،]/g,'.').replace(/[−–]/g,'-').replace(/\s|°/g,'');
+const CD=$('calc');
+function placeCalc(x,y){const w=CD.offsetWidth||300,h=CD.offsetHeight||420;x=Math.min(Math.max(4,x),innerWidth-w-4);y=Math.min(Math.max(4,y),innerHeight-h-4);CD.style.left=x+'px';CD.style.top=y+'px'}
+$('openCalc').addEventListener('click',()=>{if(CD.open){CD.close();return}CD.show();let pos=null;try{pos=JSON.parse(localStorage.getItem('pct-calc-pos')||'null')}catch(e){}
+ if(pos)placeCalc(pos[0],pos[1]);else placeCalc(16,innerHeight-CD.offsetHeight-80)});
+CD.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>CD.close()));
+{const hd=CD.querySelector('header');let sx,sy,ox,oy,drag=false;
+ hd.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag=true;hd.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=CD.offsetLeft;oy=CD.offsetTop});
+ hd.addEventListener('pointermove',e=>{if(drag)placeCalc(ox+e.clientX-sx,oy+e.clientY-sy)});
+ const end=()=>{if(!drag)return;drag=false;try{localStorage.setItem('pct-calc-pos',JSON.stringify([CD.offsetLeft,CD.offsetTop]))}catch(e){}};
+ hd.addEventListener('pointerup',end);hd.addEventListener('pointercancel',end);
+ addEventListener('resize',()=>{if(CD.open)placeCalc(CD.offsetLeft,CD.offsetTop)})}
+let cx='',justEq=false;
+const SY={'*':'×','/':'÷','-':'−'};
+const show=t=>t.split('').map(ch=>SY[ch]||ch).join('');
+function evalExpr(str){let i=0;const peek=()=>str[i];
+ const num=()=>{if(peek()==='('){i++;const v=add();if(peek()===')')i++;return v}
+  if(peek()==='-'){i++;return -num()}let j=i;while(i<str.length&&/[0-9.]/.test(str[i]))i++;if(j===i)throw 0;return parseFloat(str.slice(j,i))};
+ const mul=()=>{let v=num();while(peek()==='*'||peek()==='/'){const o=str[i++],w=num();v=o==='*'?v*w:v/w}return v};
+ const add=()=>{let v=mul();while(peek()==='+'||peek()==='-'){const o=str[i++],w=mul();v=o==='+'?v+w:v-w}return v};
+ const v=add();if(i<str.length)throw 0;return v}
+function fmt(v){if(!isFinite(v))return '؟';return AR(Math.round(v*1e8)/1e8)}
+function calcUpd(res){$('cEx').textContent=AR(show(cx));if(res!==undefined)$('cRs').textContent=res;else{try{$('cRs').textContent=cx?fmt(evalExpr(cx)):'٠'}catch(e){}}}
+function press(k){
+ if(k==='C'){cx='';justEq=false;$('cEx').textContent='';$('cRs').textContent='٠';return}
+ if(k==='B'){cx=cx.slice(0,-1);justEq=false;calcUpd();return}
+ if(k==='='){try{const v=evalExpr(cx);$('cEx').textContent=AR(show(cx))+' =';$('cRs').textContent=fmt(v);cx=isFinite(v)?String(Math.round(v*1e8)/1e8):'';justEq=true}catch(e){$('cRs').textContent='؟'}return}
+ if(k==='('){const o=(cx.match(/\(/g)||[]).length,c=(cx.match(/\)/g)||[]).length;k=(o>c&&/[0-9)]$/.test(cx))?')':'(';}
+ if(justEq&&/[0-9.]/.test(k[0]))cx='';justEq=false;
+ if(/[+\-*\/]/.test(k)&&/[+\-*\/]$/.test(cx)&&k!=='-')cx=cx.slice(0,-1);
+ cx+=k;calcUpd()}
+$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(b)press(b.dataset.k)});
+CD.addEventListener('keydown',e=>{const m={'Enter':'=','Backspace':'B','Escape':null,'x':'*','X':'*'};let k=e.key in m?m[e.key]:e.key;
+ k=EN(k||'')||k;if(k&&/^[0-9.+\-*\/()=BC]$/.test(k)){e.preventDefault();press(k==='('||k===')'?'(':k)}});
+}
 setTimeout(()=>{try{$('openPen').click()}catch(e){}},0);
 </script>
 </body>
